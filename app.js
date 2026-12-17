@@ -22,6 +22,7 @@
     gratis: { texto: 'Competir gratis', nota: 'Sin registro · Mesas gratis', destino: 'invitado' },
     aprender: { texto: 'Aprender gratis', nota: 'Tutorial gratis · Sin registro', destino: 'invitado' },
     entrada: { texto: `Competir desde ${PRECIO}`, nota: '+18 · Te registras y compites', destino: 'registro' },
+    final: { texto: '¡Ir a competir!', nota: '+18 · Te registras y compites', destino: 'registro' },
   }
 
   // ── Sprite de cartas (orden de _build/sprite.mjs) ──────────────────────────────────────────
@@ -115,6 +116,7 @@
       cara, x: [-.33, -.11, .11, .33][i % 4], y: [-.045, .105, .255][Math.floor(i / 4)],
       r: 0, s: .52, z: 10 + i, l: 1, lt: `${i + 1}. ${nombre}`, d: i * .025,
     }])),
+    G: { cara: 'copa-4', x: .35, y: -.19, r: 0, s: .42, z: 9, l: 1, lt: 'Vira' },
     resto: { x: .22, y: .255, z: 5 },
   }
   const SOBRAN_ENVIDO = ['C', 'D', 'F', 'G', 'H', 'I', 'P', 'Q']
