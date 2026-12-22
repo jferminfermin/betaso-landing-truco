@@ -1,4 +1,4 @@
-/* Landing de Truco · prototipo móvil.
+/* Landing de Truco · prototipo móvil · v2 (la v1 es el commit a77e6c5 de este repo).
    Colores: tokens de Betasoapp-Frontend (tailwind.config.ts) salvo los marcados «nuevo». */
 @font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(assets/fonts/poppins-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(assets/fonts/poppins-latin-500-normal.woff2) format('woff2'); }
@@ -75,8 +75,8 @@ b, strong { font-weight: 600; color: #fff; }
 }
 .etiqueta {
   position: absolute; left: 50%; top: 100%;
-  width: 86px; margin-left: -43px; padding-top: 5px;
-  font-size: 10.5px; font-weight: 600; line-height: 1.2; text-align: center;
+  width: 92px; margin-left: -46px; padding-top: 5px;
+  font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
   transform-origin: 50% 0;
   transform: scale(var(--is, 1));
@@ -132,24 +132,24 @@ b, strong { font-weight: 600; color: #fff; }
 }
 .burbuja.rival { background: var(--shark-800); color: #fff; border-radius: 16px 16px 4px 16px; }
 
-.contador { font-size: 28px; font-weight: 800; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
+.contador { font-size: 40px; font-weight: 800; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; }
 
 .comparacion {
   display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px;
   background: rgba(0, 0, 0, .45); font-size: 14px; white-space: nowrap;
 }
-.comparacion b { font-size: 22px; font-weight: 800; }
+.comparacion b { font-size: 28px; font-weight: 800; }
 .comparacion em { font-style: normal; font-size: 12px; opacity: .7; }
 .decision { display: flex; gap: 8px; }
 .decision span { padding: 8px 16px; border-radius: 99px; background: var(--orange-500); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .decision span + span { background: var(--shark-800); }
 
-.escalera { display: grid; gap: 8px; width: calc(var(--col) * .8); }
+.escalera { display: grid; gap: 10px; width: calc(var(--col) * .86); }
 .escalera div {
   --a: clamp(0, calc(var(--p, 0) * 4.2 - var(--i)), 1);
   display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 14px; border-radius: 12px; background: rgba(0, 0, 0, .3);
-  font-size: 16px; font-weight: 700;
+  padding: 13px 16px; border-radius: 14px; background: rgba(0, 0, 0, .3);
+  font-size: 18px; font-weight: 700;
   opacity: var(--a);
   transform: translateX(calc((1 - var(--a)) * 28px));
 }
@@ -160,12 +160,12 @@ b, strong { font-weight: 600; color: #fff; }
 .rival-nombre { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .avatar { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--perano-600); font-size: 12px; font-weight: 700; }
 
-.reloj { width: 140px; height: 140px; display: grid; place-items: center; }
+.reloj { width: 190px; height: 190px; display: grid; place-items: center; }
 .reloj svg { position: absolute; inset: 0; transform: rotate(-90deg); }
 .reloj circle { fill: none; stroke-width: 8; }
 .reloj .pista { stroke: rgba(255, 255, 255, .15); }
 .reloj .arco { stroke: var(--orange-500); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(var(--p, 0) * 100); }
-.reloj span { font-size: 14px; font-weight: 600; }
+.reloj span { font-size: 17px; font-weight: 700; }
 
 .reacciones { display: grid; grid-template-columns: repeat(2, 96px); gap: 16px; }
 .reacciones span {
@@ -302,3 +302,63 @@ h1 { margin: 10px 0 10px; font-size: 31px; line-height: 1.15; font-weight: 800; 
   .paso, .lista li, .boton-texto { transition: opacity .2s; transform: none !important; }
   .vivo i, #pista-scroll svg { animation: none; }
 }
+
+/* ---------- v2 ---------- */
+/* Texto por pasos: una línea fuerte y un detalle corto. */
+.texto .lead { display: block; font-size: 19px; line-height: 1.32; font-weight: 700; color: #fff; }
+.texto .detalle { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, .84); }
+/* Glosa: el término de truco explicado la primera vez que aparece. */
+.texto small.glosa {
+  display: inline-flex; gap: 6px; align-items: baseline; margin-top: 10px; padding: 5px 10px; border-radius: 10px;
+  background: rgba(0, 0, 0, .26); font-size: 12.5px; line-height: 1.35; color: rgba(255, 255, 255, .88);
+}
+.glosa b { flex: none; color: var(--orange-300); font-weight: 700; }
+
+/* Avance: barra fina arriba y capítulo en el chip de la cabecera. */
+#progreso { position: fixed; top: env(safe-area-inset-top); left: 50%; z-index: 8; width: var(--col); height: 3px; transform: translateX(-50%); background: rgba(255, 255, 255, .12); }
+#progreso i { display: block; height: 100%; background: var(--orange-500); transform-origin: 0 50%; transform: scaleX(0); }
+.chip-juego { white-space: nowrap; max-width: calc(var(--col) - 130px); overflow: hidden; text-overflow: ellipsis; }
+.chip-juego b { margin-right: 3px; color: var(--orange-300); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Capturas reales de la mesa. */
+.tel-real {
+  height: calc(var(--vh) * .44); aspect-ratio: 375 / 667; overflow: hidden;
+  border-radius: 26px; border: 6px solid #0e0f12; background: #000;
+  box-shadow: 0 0 0 2px var(--shark-800), 0 30px 60px rgba(0, 0, 0, .5);
+}
+.tel-real img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.chip-real { padding: 5px 11px; border-radius: 99px; background: var(--sunglow-500); color: var(--shark-900); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
+
+/* Reto: lo único que se toca dentro del relato. */
+.reto { pointer-events: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; margin-top: 26px; }
+.reto-carta { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; -webkit-tap-highlight-color: transparent; }
+.reto-carta i, .reto-vira i { display: block; aspect-ratio: 208 / 320; background: url(assets/img/cartas.webp) 0 0 / 600% 300% no-repeat; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+.reto-carta i { width: calc(var(--cw) * 1.15); border-radius: calc(var(--cw) * .09); transition: transform .4s var(--ease), box-shadow .4s, opacity .4s; }
+.reto-carta span { font-size: 13px; font-weight: 600; }
+.reto-carta:active i { transform: scale(.96); }
+.reto-carta:focus-visible i { outline: 3px solid var(--orange-300); outline-offset: 3px; }
+.reto-vira { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 26px; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, .75); }
+.reto-vira i { width: calc(var(--cw) * .5); border-radius: 5px; }
+.reto.respondido .reto-carta { cursor: default; }
+.reto-carta.correcta i {
+  transform: translateY(-8px);
+  box-shadow: 0 0 0 5px #fefce8, 0 0 0 7px var(--sunglow-500), 0 0 26px 9px rgba(247, 157, 11, .6);
+}
+.reto-carta.fallo i { opacity: .5; transform: rotate(-5deg) scale(.95); }
+.texto .reto-resultado {
+  margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, .28);
+  font-size: 15px; line-height: 1.45;
+  opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .5s var(--ease);
+}
+.reto-resultado.visible { opacity: 1; transform: none; }
+
+/* Pie: cómo empiezas. */
+.empieza { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.empieza li { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--shark-900); }
+.empieza li > b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-500); font-size: 13px; }
+.empieza strong { display: block; font-size: 14px; }
+.empieza span { display: block; font-size: 12.5px; line-height: 1.4; color: var(--shark-300); }
+.empieza span b { color: #fff; }
+/* En el pie el contenido corre por debajo de la cabecera: ahí lleva fondo. */
+#cabecera { transition: background-color .3s; }
+#cabecera.solida { background-color: rgba(27, 29, 34, .98); }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1b1d22">
-  <title>Truco venezolano online · Elbetaso (prototipo)</title>
+  <title>Truco venezolano online · Elbetaso (prototipo v2)</title>
   <meta name="description" content="El truco de la mesa, ahora en tu teléfono. Compite mano a mano contra personas reales, gratis o con entrada.">
   <meta name="robots" content="noindex">
   <link rel="preload" href="assets/img/cartas.webp" as="image" type="image/webp">
@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <!-- Capas fijas: el fondo (cambia de color con el scroll) y el escenario de las cartas. -->
+  <!-- v2: mismas escenas que la v1 (commit a77e6c5) más barra de capítulos, glosas, reto, capturas reales
+       de la mesa y el pie con «Cómo empiezas» y dos preguntas nuevas. Ver el README, sección «v2». -->
   <div id="fondo" aria-hidden="true"></div>
   <div id="fondo-2" aria-hidden="true"></div>
   <div id="vineta" aria-hidden="true"></div>
 
   <div id="escenario" aria-hidden="true">
-    <!-- Las cartas las crea app.js. Lo demás son actores con su propia pista. -->
     <div class="actor mesa" data-actor="mesa"></div>
     <div class="actor telefono" data-actor="telefono"><span class="notch"></span></div>
     <div class="actor libreta" data-actor="libreta">
@@ -63,10 +63,16 @@
     <div class="actor burbuja rival" data-actor="p-quiero-2">Quiero</div>
     <div class="actor chip-grande" data-actor="p-final">Mano y truco <b>+3 · vas 5 a 0</b></div>
 
+    <!-- Capturas reales de la mesa (Betaso-Truco-Frontend/docs/pr/unify-visuals-across-games) -->
+    <div class="actor tel-real" data-actor="real-1"><img src="assets/img/mesa-real.webp" alt="" width="375" height="667"></div>
+    <div class="actor tel-real" data-actor="real-2"><img src="assets/img/fin-real.webp" alt="" width="375" height="667"></div>
+    <div class="actor chip-real" data-actor="real-nota">Captura real del juego</div>
+
     <div class="actor reloj" data-actor="reloj">
       <svg viewBox="0 0 120 120"><circle class="pista" cx="60" cy="60" r="52"/><circle class="arco" cx="60" cy="60" r="52" pathLength="100"/></svg>
       <span>Tu turno</span>
     </div>
+    <div class="actor chip-grande" data-actor="reserva">+ Reserva extra <b>para toda la partida</b></div>
     <div class="actor reacciones" data-actor="reacciones">
       <span style="--i:0">😎</span><span style="--i:1">👏</span><span style="--i:2">😅</span><span style="--i:3">🔥</span>
     </div>
@@ -92,13 +98,16 @@
     </div>
   </div>
 
+  <!-- Avance: barra fina arriba y el capítulo en el chip de la cabecera. -->
+  <div id="progreso" aria-hidden="true"><i></i></div>
   <header id="cabecera">
     <img class="logo" src="assets/img/logo.svg" alt="Elbetaso" width="88" height="28">
-    <span class="chip-juego">Truco venezolano</span>
+    <span class="chip-juego" id="capitulo" aria-live="polite">Truco venezolano</span>
   </header>
 
   <main id="relato">
-    <!-- data-largo: cuántas pantallas de scroll ocupa la escena. Se queda fija (sticky) largo − 1. -->
+    <!-- data-largo: cuántas pantallas de scroll ocupa la escena. Se queda fija (sticky) largo − 1.
+         data-capitulo: lo que dice el chip de la cabecera mientras la escena está en pantalla. -->
     <section class="escena" data-escena="heroe" data-largo="1.25">
       <div class="fijo abajo">
         <div class="texto">
@@ -109,96 +118,124 @@
       </div>
     </section>
 
-    <section class="escena" data-escena="mesa" data-largo="2">
+    <section class="escena" data-escena="mesa" data-largo="2" data-capitulo="De la mesa al teléfono">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">De la mesa al teléfono</span>
           <div class="pasos">
-            <p class="paso" data-v="0">¿Te acuerdas? La baraja gastada, el envido cantado en voz alta y alguien anotando las piedras con palitos.</p>
-            <p class="paso" data-v="0.5">Llevamos esa mesa a tu teléfono, <b>con las mismas reglas</b>: baraja española, vira, piezas, envido, flor y privo. Lo único que cambia: ya no tienes que juntar a nadie.</p>
+            <p class="paso" data-v="0"><span class="lead">¿Te acuerdas de la mesa?</span><span class="detalle">La baraja gastada, el envido cantado en voz alta y alguien anotando las piedras con palitos.</span><small class="glosa"><b>Piedras</b> los puntos del truco</small></p>
+            <p class="paso" data-v="0.5"><span class="lead">Ahora está en tu teléfono, con las mismas reglas.</span><span class="detalle">Vira, piezas, envido, flor y privo. Lo único que cambia: ya no tienes que juntar a nadie.</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="basico" data-largo="2.6">
+    <section class="escena" data-escena="basico" data-largo="2.6" data-capitulo="El truco en 20 segundos">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">El truco en 20 segundos</span>
           <div class="pasos">
-            <p class="paso" data-v="0">Cada quien recibe 3 cartas. Una mano tiene hasta <b>tres vueltas</b> y la gana quien gane dos.</p>
-            <p class="paso" data-v="0.4"><b>Primera vuelta:</b> tu 7 de oros le gana al rey.</p>
-            <p class="paso" data-v="0.75"><b>Segunda:</b> el Bastillo le gana a tu 4. Van uno a uno.</p>
-            <p class="paso" data-v="1.1"><b>Tercera:</b> tu 3 le gana al 2 y la mano es tuya. Cada mano suma <b>piedras</b>, y gana la partida quien llegue primero a la meta.</p>
+            <p class="paso" data-v="0"><span class="lead">3 cartas, hasta 3 vueltas.</span><span class="detalle">La mano es de quien gane dos vueltas.</span><small class="glosa"><b>Vuelta</b> cada ronda en la que los dos tiran una carta</small></p>
+            <p class="paso" data-v="0.4"><span class="lead">Primera vuelta: tu 7 de oros le gana al rey.</span></p>
+            <p class="paso" data-v="0.75"><span class="lead">Segunda: el Bastillo le gana a tu 4.</span><span class="detalle">Van uno a uno.</span></p>
+            <p class="paso" data-v="1.1"><span class="lead">Tercera: tu 3 le gana al 2. ¡Mano tuya!</span><span class="detalle">Cada mano suma piedras. Gana la partida quien llegue primero a la meta.</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="piezas" data-largo="2.6">
+    <section class="escena" data-escena="piezas" data-largo="2.6" data-capitulo="La vira y las piezas">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">La vira y las piezas</span>
           <div class="pasos">
-            <p class="paso" data-v="0">Después de repartir se voltea una carta: <b>la vira</b>. Su palo cambia la mano entera.</p>
-            <p class="paso" data-v="0.55">El caballo y la sota de ese palo pasan a ser las más fuertes del juego: <b>el Perico y la Perica</b>.<small>Si la vira es el caballo o la sota, el rey toma su lugar.</small></p>
-            <p class="paso" data-v="1.1">Después vienen las demás, de la más fuerte a la más débil:</p>
+            <p class="paso" data-v="0"><span class="lead">Se voltea una carta: la vira.</span><span class="detalle">Su palo cambia la mano entera.</span><small class="glosa"><b>Palo</b> oros, copas, espadas o bastos</small></p>
+            <p class="paso" data-v="0.55"><span class="lead">El caballo y la sota de ese palo pasan a ser las más fuertes.</span><span class="detalle">Son el Perico y la Perica.</span><small>Si la vira es el caballo o la sota, el rey toma su lugar.</small></p>
+            <p class="paso" data-v="1.1"><span class="lead">Después vienen las demás.</span><span class="detalle">De la más fuerte a la más débil:</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="disputas" data-largo="3.4">
+    <!-- Reto: lo único que se toca dentro del relato. -->
+    <section class="escena" data-escena="reto" data-largo="1.8" data-capitulo="Reto rápido">
+      <div class="fijo">
+        <div class="texto">
+          <span class="antetitulo">Reto rápido</span>
+          <p><span class="lead">La vira es el 4 de copas. ¿Cuál carta gana?</span><span class="detalle">Toca una.</span></p>
+          <div class="reto" id="reto">
+            <button class="reto-carta" type="button" data-cara="espada-1" data-nombre="espadilla"><i></i><span>As de espadas</span></button>
+            <div class="reto-vira"><i data-cara="copa-4"></i><span>Vira</span></div>
+            <button class="reto-carta" type="button" data-cara="copa-11" data-nombre="caballo-copas" data-ok><i></i><span>Caballo de copas</span></button>
+          </div>
+          <p class="reto-resultado" id="reto-resultado" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="escena" data-escena="disputas" data-largo="3.4" data-capitulo="Envido, flor y privo">
       <div class="fijo">
         <div class="texto">
           <div class="pasos">
             <div class="paso" data-v="0">
               <span class="antetitulo">Envido</span>
-              <p>Antes de tirar tu primera carta puedes cantar envido. Suma <b>dos cartas del mismo palo y agrégale 20</b>: gana quien tenga más.<small>Sota, caballo y rey valen 0.</small></p>
+              <p><span class="lead">Suma dos cartas del mismo palo y agrégale 20.</span><span class="detalle">Se canta antes de tirar tu primera carta, y gana quien tenga más.</span><small class="glosa"><b>Cantar</b> proponer una apuesta; el rival dice «quiero» o «no quiero»</small></p>
             </div>
             <div class="paso" data-v="0.9">
               <span class="antetitulo">Flor</span>
-              <p>Tres cartas del mismo palo son <b>flor</b> y valen 3 piedras. Cántala en tu primer turno: si no, se quema.</p>
+              <p><span class="lead">Tres cartas del mismo palo: flor, 3 piedras.</span><span class="detalle">Cántala en tu primer turno: si no, se quema.</span></p>
             </div>
             <div class="paso" data-v="1.7">
               <span class="antetitulo">Privo</span>
-              <p>Cuando a alguien le falta una piedra para ganar, <b>nadie canta</b>: el sistema compara el envido o la flor de los dos. Si pierde quien está a una piedra, le cantan «privo y truco» y decide: quiero o no quiero.</p>
+              <p><span class="lead">A una piedra de ganar, nadie canta.</span><span class="detalle">El sistema compara el envido o la flor. Si pierde quien está a una piedra, le cantan «privo y truco».</span></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="sube" data-largo="1.8">
+    <section class="escena" data-escena="sube" data-largo="1.8" data-capitulo="El truco sube">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">El truco sube</span>
           <div class="pasos">
-            <p class="paso" data-v="0">Una mano vale 1 piedra. Si cantas truco y te dicen «quiero», vale 3. Y se puede subir:</p>
-            <p class="paso" data-v="0.45">¿Cartas flojas? Di «no quiero» o vete al mazo y pierdes menos. <b>Saber retirarse también es estrategia.</b></p>
+            <p class="paso" data-v="0"><span class="lead">Con truco, la mano vale 3. Y sube.</span><span class="detalle">Sin cantar, una mano vale 1 piedra.</span></p>
+            <p class="paso" data-v="0.45"><span class="lead">Saber retirarse también es estrategia.</span><span class="detalle">¿Cartas flojas? Di «no quiero» o vete al mazo y pierdes menos.</span><small class="glosa"><b>Irse al mazo</b> rendirse en esa mano</small></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="partida" data-largo="4.2">
+    <section class="escena" data-escena="partida" data-largo="4.2" data-capitulo="Una mano de ejemplo">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">Una mano de ejemplo</span>
           <div class="pasos">
-            <p class="paso" data-v="0">Te tocan el 7 y el 6 de espadas y el 3 de oros. La vira es el 4 de copas.</p>
-            <p class="paso" data-v="0.45">Con el 7 y el 6 de espadas tienes <b>33 de envido</b>. Cantas: «¡Envido!»</p>
-            <p class="paso" data-v="0.9">Renzo quiere y tiene 26. Tus 33 ganan: <b>+2 piedras</b>.</p>
-            <p class="paso" data-v="1.35"><b>Primera vuelta:</b> tiras el 3 de oros y Renzo te gana con el Bastillo.</p>
-            <p class="paso" data-v="1.8"><b>Segunda:</b> Renzo tira el 5 de bastos y tu 6 de espadas se lo lleva. Van uno a uno.</p>
-            <p class="paso" data-v="2.25">Te queda el 7 de espadas, de las más fuertes. Cantas <b>«¡Truco!»</b> y Renzo quiere.</p>
-            <p class="paso" data-v="2.7">Tu 7 de espadas le gana a su rey de oros. <b>Mano y truco: +3 piedras.</b></p>
+            <p class="paso" data-v="0"><span class="lead">Te tocan el 7 y el 6 de espadas y el 3 de oros.</span><span class="detalle">La vira es el 4 de copas.</span></p>
+            <p class="paso" data-v="0.45"><span class="lead">Tienes 33 de envido: «¡Envido!»</span><span class="detalle">7 + 6 de espadas, más 20.</span></p>
+            <p class="paso" data-v="0.9"><span class="lead">Renzo quiere y tiene 26.</span><span class="detalle">Tus 33 ganan: +2 piedras.</span></p>
+            <p class="paso" data-v="1.35"><span class="lead">Primera vuelta para Renzo.</span><span class="detalle">Tiras el 3 de oros y te gana con el Bastillo.</span></p>
+            <p class="paso" data-v="1.8"><span class="lead">Segunda para ti.</span><span class="detalle">Tu 6 de espadas le gana a su 5 de bastos. Van uno a uno.</span></p>
+            <p class="paso" data-v="2.25"><span class="lead">Te queda el 7 de espadas: «¡Truco!»</span><span class="detalle">Renzo quiere. Ahora la mano vale 3.</span></p>
+            <p class="paso" data-v="2.7"><span class="lead">Mano y truco: +3 piedras.</span><span class="detalle">Tu 7 de espadas le gana a su rey de oros. Vas 5 a 0.</span></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="online" data-largo="1.8">
+    <section class="escena" data-escena="real" data-largo="2" data-capitulo="Así se ve">
+      <div class="fijo">
+        <div class="texto">
+          <span class="antetitulo">Así se ve en Elbetaso</span>
+          <div class="pasos">
+            <p class="paso" data-v="0"><span class="lead">Tus cartas abajo, los cantos a un toque.</span><span class="detalle">Truco y envido tienen su botón: no hay que gritar.</span></p>
+            <p class="paso" data-v="0.75"><span class="lead">Al terminar, el resultado al instante.</span><span class="detalle">El sistema cuenta las piedras por ti.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="escena" data-escena="online" data-largo="1.8" data-capitulo="Lo que ganas online">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">Lo que ganas compitiendo online</span>
@@ -213,12 +250,12 @@
       </div>
     </section>
 
-    <section class="escena" data-escena="cambia" data-largo="2">
+    <section class="escena" data-escena="cambia" data-largo="2" data-capitulo="Lo que cambia">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">Lo que cambia (y por qué te conviene)</span>
           <div class="pasos">
-            <div class="paso" data-v="0"><h3>Respetamos tu tiempo</h3><p>Cada turno tiene un límite para que la partida sea ágil y nadie se quede esperando. Y si un turno se te alarga, tienes una reserva extra para toda la partida.</p></div>
+            <div class="paso" data-v="0"><h3>Respetamos tu tiempo</h3><p>Cada turno tiene un límite, así nadie se queda esperando. Si un turno se te alarga, tienes una reserva extra para toda la partida.</p></div>
             <div class="paso" data-v="0.4"><h3>Sin caras, con reacciones</h3><p>No ves la cara de tu rival: lo lees por cómo juega. Y le contestas con reacciones.</p></div>
             <div class="paso" data-v="0.75"><h3>Mano a mano</h3><p>Por ahora el truco es uno contra uno: tú contra otra persona, sin compañero.</p></div>
           </div>
@@ -226,20 +263,20 @@
       </div>
     </section>
 
-    <section class="escena" data-escena="aprende" data-largo="1.6" data-cta="aprender">
+    <section class="escena" data-escena="aprende" data-largo="1.6" data-cta="aprender" data-capitulo="Aprende">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">Aprende sin presión</span>
-          <p>Cinco lecciones cortas con Don Ramón, <b>gratis</b>, antes de tu primera partida.</p>
+          <p><span class="lead">Cinco lecciones cortas con Don Ramón.</span><span class="detalle">Gratis, antes de tu primera partida.</span></p>
         </div>
       </div>
     </section>
 
-    <section class="escena" data-escena="compite" data-largo="1.8">
+    <section class="escena" data-escena="compite" data-largo="1.8" data-capitulo="Elige cómo competir">
       <div class="fijo">
         <div class="texto">
           <span class="antetitulo">Elige cómo competir</span>
-          <p>Empieza gratis o entra a una mesa con entrada.</p>
+          <p><span class="lead">Empieza gratis o entra a una mesa con entrada.</span></p>
         </div>
       </div>
       <!-- El paso con entrada cambia el botón (y su destino) a registro. -->
@@ -251,6 +288,12 @@
         <img class="logo" src="assets/img/logo.svg" alt="Elbetaso" width="110" height="35">
         <p>Competencia por habilidad con los juegos de mesa de Latinoamérica: truco, dominó, ludo y más, contra personas reales.</p>
       </div>
+      <h2>Cómo empiezas</h2>
+      <ol class="empieza">
+        <li><b>1</b><div><strong>Entra gratis, sin registro</strong><span>Compites como invitado en una mesa gratis.</span></div></li>
+        <li><b>2</b><div><strong>Crea tu cuenta cuando quieras</strong><span>La necesitas para las mesas con entrada.</span></div></li>
+        <li><b>3</b><div><strong>Elige tu mesa</strong><span>Con entrada desde <b class="precio">Bs. 10</b>, contra una persona real.</span></div></li>
+      </ol>
       <h2>Preguntas frecuentes</h2>
       <details>
         <summary><span>¿Necesito registrarme para competir gratis?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
@@ -259,6 +302,14 @@
       <details>
         <summary><span>¿Qué truco se juega?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
         <div class="respuesta"><p>Truco venezolano, mano a mano: con vira, piezas (Perico y Perica), envido, flor y privo.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Qué pasa si se me cae la conexión?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+        <div class="respuesta"><p>La mesa intenta reconectarte sola y te avisa mientras tanto. Si no vuelves pronto, pierdes la partida.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Y si me tardo en mi turno?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>
+        <div class="respuesta"><p>Cada turno tiene un tiempo. Si se te acaba, usas tu reserva extra, que es una sola para toda la partida y no se recupera. Si se agotan los dos, abandonas la partida.</p></div>
       </details>
       <details>
         <summary><span>¿Puedo aprender antes de competir?</span><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></summary>

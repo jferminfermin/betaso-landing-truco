@@ -1,4 +1,4 @@
-/* Landing de Truco · prototipo móvil.
+/* Landing de Truco · prototipo móvil · v2 (la v1 es el commit a77e6c5 de este repo).
  *
  * Un solo escenario fijo con "actores" (cartas, mesa, burbujas…) que se mueven según el scroll,
  * y texto fijo (sticky) por escena que cambia por pasos. El fondo es una capa fija cuyo color se
@@ -98,8 +98,8 @@
     'sello-3': { x: .37, y: 0, z: 30 }, 'mano-tuya': { x: 0, y: .29, z: 30 },
   }
   const MAZO = ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'I', 'P', 'Q']
-  F.mazo = { ...mazo(MAZO, -.17, .15, .85), G: { cara: R, x: -.15, y: .11, r: 0, s: .85, z: 15 } }
-  F.vira = { ...mazo(MAZO, -.17, .15, .85), G: { cara: 'copa-4', x: .17, y: .14, r: 0, s: .85, z: 15, l: 1, lt: 'Vira' } }
+  F.mazo = { ...mazo(MAZO, -.17, .08, 1), G: { cara: R, x: -.15, y: .04, r: 0, s: 1, z: 15 } }
+  F.vira = { ...mazo(MAZO, -.2, .08, 1), G: { cara: 'copa-4', x: .2, y: .07, r: 0, s: 1, z: 15, l: 1, lt: 'Vira' } }
   F.piezas = {
     ...mazo(['A', 'B', 'C', 'D', 'E', 'F', 'P', 'Q'], .36, .3, .45),
     G: { cara: 'copa-4', x: 0, y: .25, r: 0, s: .58, z: 15, l: 1, lt: 'Vira' },
@@ -119,33 +119,34 @@
     G: { cara: 'copa-4', x: .35, y: -.19, r: 0, s: .42, z: 9, l: 1, lt: 'Vira' },
     resto: { x: .22, y: .255, z: 5 },
   }
+  F.reto = fuera(['H', 'I', 'A', 'B', 'C', 'D', 'E', 'F', 'P', 'Q', 'G'])
   const SOBRAN_ENVIDO = ['C', 'D', 'F', 'G', 'H', 'I', 'P', 'Q']
   F.envMano = {
     ...fuera(SOBRAN_ENVIDO),
-    ...mano(['A', 'B', 'E'], ['espada-7', 'espada-6', 'oro-3'], .15, 1, .21),
+    ...mano(['A', 'B', 'E'], ['espada-7', 'espada-6', 'oro-3'], .08, 1.1, .23),
     contador: { x: 0, y: .3, o: 0, n: 0 },
   }
   F.envSuma = {
-    A: { cara: 'espada-7', x: -.12, y: .09, r: -5, s: 1, z: 5, g: 1 },
-    B: { cara: 'espada-6', x: .04, y: .085, r: 4, s: 1, z: 6, g: 1 },
-    E: { cara: 'oro-3', x: .31, y: .17, r: 14, s: .9, z: 4, o: .35 },
-    contador: { x: 0, y: .29, n: 33, z: 30 },
+    A: { cara: 'espada-7', x: -.12, y: .06, r: -5, s: 1.05, z: 5, g: 1 },
+    B: { cara: 'espada-6', x: .05, y: .055, r: 4, s: 1.05, z: 6, g: 1 },
+    E: { cara: 'oro-3', x: .32, y: .14, r: 14, s: .9, z: 4, o: .35 },
+    contador: { x: 0, y: .28, n: 33, z: 30 },
     'b-envido': { x: -.24, y: -.07, z: 30 },
     'b-quiero': { x: .24, y: -.03, z: 30 },
   }
   F.flor = {
-    ...mano(['A', 'B', 'E'], ['oro-1', 'oro-5', 'oro-7'], .12, 1, .21),
-    'flor-chip': { x: 0, y: .3, z: 30 },
+    ...mano(['A', 'B', 'E'], ['oro-1', 'oro-5', 'oro-7'], .07, 1.1, .23),
+    'flor-chip': { x: 0, y: .27, z: 30 },
   }
   for (const id of ['A', 'B', 'E']) F.flor[id] = { ...F.flor[id], g: 1, d: 0 }
   F.privo = {
     falta: { x: 0, y: -.09, z: 30 },
     comparacion: { x: 0, y: .0, z: 30 },
-    ...mano(['A', 'B', 'E'], ['espada-1', 'espada-6', 'oro-12'], .27, .62, .16),
+    ...mano(['A', 'B', 'E'], ['espada-1', 'espada-6', 'oro-12'], .26, .7, .18),
   }
   F.privo2 = { ...F.privo, 'b-privo': { x: .16, y: .085, z: 31 }, decision: { x: 0, y: .16, z: 30 } }
-  F.subeA = { ...fuera(['A', 'B', 'E']), escalera: { x: 0, y: .1, p: 0 } }
-  F.subeB = { escalera: { x: 0, y: .1, p: 1 } }
+  F.subeA = { ...fuera(['A', 'B', 'E']), escalera: { x: 0, y: .07, p: 0 } }
+  F.subeB = { escalera: { x: 0, y: .07, p: 1 } }
   F.pReparto = {
     mesa: { x: 0, y: .13, s: 1.02, z: 0 },
     renzo: { x: -.33, y: -.055, z: 20 },
@@ -179,11 +180,19 @@
     A: enMesa(2, 'espada-7'), F: enMesa(2, 'oro-12', true),
     'p-sello-3': { x: .37, y: 0, z: 30 }, 'p-final': { x: 0, y: .29, z: 30 },
   }
-  F.online = { ...fuera(['A', 'B', 'C', 'D', 'E', 'F', 'G']), mesa: { s: 1.15, o: 0 } }
-  F.reloj0 = { reloj: { x: 0, y: .17, p: 0 } }
-  F.reloj1 = { reloj: { x: 0, y: .17, p: 1 } }
-  F.reacciones = { reacciones: { x: 0, y: .17, p: 1 } }
-  F.versus = { versus: { x: 0, y: .17 } }
+  F.real1 = {
+    ...fuera(['A', 'B', 'C', 'D', 'E', 'F', 'G']), mesa: { s: 1.15, o: 0 },
+    'real-1': { x: 0, y: .085, r: 0, s: 1, z: 5 }, 'real-nota': { x: .2, y: -.12, r: 6, z: 10 },
+  }
+  F.real2 = {
+    'real-1': { x: -.62, y: .1, r: -10, s: .9, z: 4, o: 0 },
+    'real-2': { x: 0, y: .085, r: 0, s: 1, z: 5 }, 'real-nota': { x: .2, y: -.12, r: 6, z: 10 },
+  }
+  F.online = {}
+  F.reloj0 = { reloj: { x: 0, y: .1, p: 0 } }
+  F.reloj1 = { reloj: { x: 0, y: .1, p: 1 }, reserva: { x: 0, y: .27, z: 5 } }
+  F.reacciones = { reacciones: { x: 0, y: .12, p: 1 } }
+  F.versus = { versus: { x: 0, y: .12 } }
   const GIRO = [-5, 4, -2, 5, -1]
   const LECCIONES = [1, 2, 3, 4, 5].map((n) => `l${n}`)
   const SEP_LECCION = 64 // px entre lecciones: no dependen del alto de pantalla, así no se pisan
@@ -209,11 +218,13 @@
     ['mesa', 0, .35, 'mesaA'], ['mesa', .6, 1, 'mesaB'],
     ['basico', 0, .25, 'basA'], ['basico', .45, .65, 'basV1'], ['basico', .8, 1, 'basV2'], ['basico', 1.15, 1.6, 'basV3'],
     ['piezas', -.05, .05, 'mazo'], ['piezas', .25, .45, 'vira'], ['piezas', .7, .95, 'piezas'], ['piezas', 1.3, 1.6, 'escalera'],
+    ['reto', -.1, 1.2, 'reto'],
     ['disputas', 0, .15, 'envMano'], ['disputas', .4, .7, 'envSuma'], ['disputas', 1, 1.4, 'flor'],
     ['disputas', 1.75, 1.95, 'privo'], ['disputas', 2.15, 2.4, 'privo2'],
     ['sube', 0, 0, 'subeA'], ['sube', .45, .8, 'subeB'],
     ['partida', 0, .25, 'pReparto'], ['partida', .45, .7, 'pEnvido'], ['partida', .9, 1.15, 'pQuiero'],
     ['partida', 1.35, 1.6, 'pV1'], ['partida', 1.8, 2.05, 'pV2'], ['partida', 2.25, 2.5, 'pTruco'], ['partida', 2.7, 3.2, 'pV3'],
+    ['real', -.05, .45, 'real1'], ['real', .75, 1.2, 'real2'],
     ['online', 0, .8, 'online'],
     ['cambia', -.1, 0, 'reloj0'], ['cambia', .3, .35, 'reloj1'], ['cambia', .5, .65, 'reacciones'], ['cambia', .85, 1, 'versus'],
     ['aprende', -.8, -.7, 'lMazo'], ['aprende', -.25, .6, 'lAbierto'], ['aprende', 1.3, 1.3, 'lSube'],
@@ -226,11 +237,13 @@
     ['mesa', .3, '#b8480c'], ['mesa', .65, '#4a2a1c'],          // nuevo: café
     ['basico', 0, '#3a2218'], ['basico', 1.6, '#34201a'],
     ['piezas', 0, '#1e2a5a'], ['piezas', 1.6, '#1b2650'],        // nuevo: azul noche (dark-blue)
+    ['reto', .2, '#2a2b6b'], ['reto', 1, '#2f2c73'],             // nuevo: índigo (entre azul noche y Perano-800)
     ['disputas', 0, '#49448f'], ['disputas', .7, '#49448f'],     // Perano-800
     ['disputas', .95, '#5c4206'], ['disputas', 1.45, '#5c4206'], // nuevo: oro oscuro
     ['disputas', 1.75, '#63171b'], ['disputas', 2.4, '#63171b'], // Error-900
     ['sube', 0, '#991b1b'], ['sube', .8, '#b23a0a'],              // Error-800
     ['partida', 0, '#123a2a'], ['partida', 3.2, '#0f3324'],       // nuevo: verde paño
+    ['real', .2, '#4a2414'], ['real', 1.2, '#3e1f12'],           // nuevo: café de la mesa real
     ['online', 0, '#25272e'], ['online', .8, '#25272e'],          // Shark-950
     ['cambia', 0, '#2a2d34'], ['cambia', 1, '#2a2d34'],           // Shark-900
     ['aprende', 0, '#1e2a5a'], ['aprende', .6, '#1e2a5a'],
@@ -255,6 +268,7 @@
     const e = {
       id: el.dataset.escena, el, orden, largo, inicio: acumulado,
       cta: el.dataset.cta || 'gratis',
+      capitulo: el.dataset.capitulo || '',
       pasos: $$('.paso', el).map((p) => ({ el: p, v: parseFloat(p.dataset.v) })),
       items: $$('.lista li', el).map((li) => ({ el: li, v: parseFloat(li.dataset.v) })),
       marcas: $$('.marca-cta', el).map((m) => ({ v: parseFloat(m.dataset.v), cta: m.dataset.cta })),
@@ -265,6 +279,9 @@
     return e
   })
   const porId = Object.fromEntries(escenas.map((e) => [e.id, e]))
+  // Capítulos: las escenas con data-capitulo, numeradas (el pie es el último).
+  const CAPITULOS = escenas.filter((e) => e.capitulo)
+  const TOTAL_CAP = CAPITULOS.length + 1
   const FIN_ESCENAS = acumulado
   const tiempo = (esc, v) => porId[esc].inicio + v
 
@@ -517,11 +534,28 @@
       }
     }
 
+    ponerCapitulo(enPie ? null : actual)
+    const solido = tScroll > FIN_ESCENAS - .08
+    if (solido !== cabeceraSolida) { cabecera.classList.toggle('solida', solido); cabeceraSolida = solido }
+    const alto = raiz.scrollHeight - innerHeight
+    const avance = alto > 0 ? clamp(scrollY / alto).toFixed(3) : '0'
+    if (avance !== avancePrevio) { barra.style.transform = `scaleX(${avance})`; avancePrevio = avance }
+
     if (scrollY > 20 && !huboScroll) {
       huboScroll = true
       pistaScroll.classList.remove('visible')
     }
     despertar()
+  }
+
+  const chipCap = $('#capitulo'), barra = $('#progreso i'), cabecera = $('#cabecera')
+  let capPrevio, avancePrevio, cabeceraSolida = false
+  function ponerCapitulo(esc) {
+    const i = esc ? CAPITULOS.indexOf(esc) : TOTAL_CAP - 1
+    if (i === capPrevio) return
+    capPrevio = i
+    chipCap.innerHTML = i < 0 ? 'Truco venezolano'
+      : `<b>${i + 1}/${TOTAL_CAP}</b> ${esc ? esc.capitulo : 'Cómo empiezas'}`
   }
 
   const boton = $('#boton'), botonTexto = $('.boton-texto'), nota = $('#cta-nota')
@@ -576,6 +610,23 @@
     clearTimeout(avisoTimer)
     avisoTimer = setTimeout(() => avisoEl.classList.remove('visible'), 2600)
   }
+
+  // ── Reto: ¿cuál carta gana? ───────────────────────────────────────────────────────────────
+  const reto = $('#reto'), retoRes = $('#reto-resultado')
+  for (const b of $$('.reto-carta', reto)) $('i', b).style.backgroundPosition = posSprite(b.dataset.cara)
+  for (const i of $$('.reto-vira i', reto)) i.style.backgroundPosition = posSprite(i.dataset.cara)
+  for (const b of $$('.reto-carta', reto)) b.addEventListener('click', () => {
+    if (reto.classList.contains('respondido')) return
+    const acierto = b.hasAttribute('data-ok')
+    reto.classList.add('respondido')
+    for (const x of $$('.reto-carta', reto)) x.classList.toggle('correcta', x.hasAttribute('data-ok'))
+    if (!acierto) b.classList.add('fallo')
+    retoRes.innerHTML = acierto
+      ? '<b>¡Eso!</b> Con vira de copas, el caballo de copas es el Perico: la carta más fuerte del juego.'
+      : '<b>Casi.</b> El as de espadas es muy fuerte, pero con vira de copas el caballo de copas es el Perico, y le gana a todas.'
+    retoRes.classList.add('visible')
+    medirEvento('Landing_Truco_Reto_Respuesta', { eleccion: b.dataset.nombre, acierto })
+  })
 
   // ── FAQ: abre y cierra con transición ──────────────────────────────────────────────────────
   const FACIL = 'cubic-bezier(.22, 1, .36, 1)'
