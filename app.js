@@ -12,7 +12,7 @@
   'use strict'
 
   // ── Datos de ejemplo (en la app vienen del backend) ────────────────────────────────────────
-  const PRECIO = 'Bs. 10'        // entrada de la mesa más barata
+  const PRECIO = 'Bs. 110'       // entrada de la mesa más barata
   const JUGANDO = 238            // personas compitiendo ahora
   const DESTINOS = {             // el prototipo no navega: avisa a dónde iría
     invitado: { url: 'https://elbetaso.com/truco', texto: 'el lobby de truco como invitado (mesas gratis)' },
