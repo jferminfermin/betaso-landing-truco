@@ -111,13 +111,16 @@
     ['C', 'espada-7', '7 de espadas'], ['D', 'oro-7', '7 de oros'], ['E', 'copa-3', 'Los 3'], ['F', 'espada-2', 'Los 2'],
     ['P', 'oro-1', 'As de oro y de copa'], ['Q', 'oro-12', 'Los reyes'],
   ]
+  // Filas del orden de cartas: medidas desde arriba (el texto mide lo mismo en px en cualquier pantalla) más una
+  // parte en pantallas, para que las etiquetas de dos líneas no se encimen y la última fila no llegue al botón.
+  const ESC_Y = [-.42, -.305, -.19], ESC_DY = [195, 225, 271]
   F.escalera = {
     ...Object.fromEntries(ORDEN.map(([id, cara, nombre], i) => [id, {
-      cara, x: [-.33, -.11, .11, .33][i % 4], y: [-.045, .105, .255][Math.floor(i / 4)],
+      cara, x: [-.33, -.11, .11, .33][i % 4], y: ESC_Y[Math.floor(i / 4)], dy: ESC_DY[Math.floor(i / 4)],
       r: 0, s: .52, z: 10 + i, l: 1, lt: `${i + 1}. ${nombre}`, d: i * .025,
     }])),
-    G: { cara: 'copa-4', x: .35, y: -.19, r: 0, s: .42, z: 9, l: 1, lt: 'Vira' },
-    resto: { x: .22, y: .255, z: 5 },
+    G: { cara: 'copa-4', x: .35, y: -.5, dy: 160, r: 0, s: .42, z: 9, l: 1, lt: 'Vira' },
+    resto: { x: .22, y: ESC_Y[2], dy: ESC_DY[2], z: 5 },
   }
   F.reto = fuera(['H', 'I', 'A', 'B', 'C', 'D', 'E', 'F', 'P', 'Q', 'G'])
   const SOBRAN_ENVIDO = ['C', 'D', 'F', 'G', 'H', 'I', 'P', 'Q']
@@ -182,11 +185,11 @@
   }
   F.real1 = {
     ...fuera(['A', 'B', 'C', 'D', 'E', 'F', 'G']), mesa: { s: 1.15, o: 0 },
-    'real-1': { x: 0, y: .085, r: 0, s: 1, z: 5 }, 'real-nota': { x: .2, y: -.12, r: 6, z: 10 },
+    'real-1': { x: 0, y: .085, r: 0, s: 1, z: 5 }, 'real-nota': { x: .22, y: -.175, r: 6, z: 10 },
   }
   F.real2 = {
     'real-1': { x: -.62, y: .1, r: -10, s: .9, z: 4, o: 0 },
-    'real-2': { x: 0, y: .085, r: 0, s: 1, z: 5 }, 'real-nota': { x: .2, y: -.12, r: 6, z: 10 },
+    'real-2': { x: 0, y: .085, r: 0, s: 1, z: 5 }, 'real-nota': { x: .22, y: -.175, r: 6, z: 10 },
   }
   F.online = {}
   F.reloj0 = { reloj: { x: 0, y: .1, p: 0 } }
@@ -195,20 +198,25 @@
   F.versus = { versus: { x: 0, y: .12 } }
   const GIRO = [-5, 4, -2, 5, -1]
   const LECCIONES = [1, 2, 3, 4, 5].map((n) => `l${n}`)
-  const SEP_LECCION = 64 // px entre lecciones: no dependen del alto de pantalla, así no se pisan
+  const SEP_LECCION = innerHeight < 700 ? 58 : 64 // px entre lecciones (58 en pantallas bajas, para que quepa Don Ramón)
   F.lMazo = Object.fromEntries(LECCIONES.map((id, i) => [id, { x: 0, y: .2, dy: -i * 3, r: GIRO[i], s: .94, z: i }]))
+  const LEC_Y = .07
   const leccionesEn = (y, extra = {}) => Object.fromEntries(LECCIONES.map((id, i) => [id, {
-    x: 0, y, dy: (i - 2) * SEP_LECCION, r: 0, s: 1, z: i, ...extra,
+    x: 0, y, dy: 35 + (i - 2) * SEP_LECCION, r: 0, s: 1, z: i, ...extra,
   }]))
-  F.lAbierto = Object.fromEntries(Object.entries(leccionesEn(.12)).map(([id, p], i) => [id, { ...p, d: i * .05 }]))
+  F.lAbierto = Object.fromEntries(Object.entries(leccionesEn(LEC_Y)).map(([id, p], i) => [id, { ...p, d: i * .05 }]))
+  // Don Ramón (anclado por arriba) y las lecciones, centrados en el hueco entre la bajada y el botón.
+  const RAMON_Y = -.07, RAMON_DY = 29 - 2 * SEP_LECCION
+  F.lAbierto.ramon = { x: 0, y: RAMON_Y, dy: RAMON_DY, r: 0, s: 1, z: 6 }
   // Al salir de la escena siguen subiendo a la par del scroll, como contenido normal.
-  F.lSube = leccionesEn(.12 - .7, { lin: true, o: .3 }) // se van apagando al acercarse a la cabecera
+  F.lSube = leccionesEn(LEC_Y - .7, { lin: true, o: .3 }) // se van apagando al acercarse a la cabecera
+  F.lSube.ramon = { x: 0, y: RAMON_Y - .7, dy: RAMON_DY, lin: true, o: 0 }
   const ABANICO = {
     A: { cara: 'espada-1', x: -.16, y: -.2, r: -14, s: .6, z: 1 },
     H: { cara: 'copa-11', x: 0, y: -.22, r: 0, s: .64, z: 2 },
     D: { cara: 'oro-7', x: .16, y: -.2, r: 14, s: .6, z: 1 },
   }
-  F.cmpA = { ...ABANICO, ...leccionesEn(.12 - 1, { lin: true, o: 0 }), 'op-gratis': { x: 0, y: .02, s: 1.02, hl: 1, z: 5 }, 'op-entrada': { x: 0, y: .215, s: .96, o: .8, z: 4 } }
+  F.cmpA = { ...ABANICO, ...leccionesEn(LEC_Y - 1, { lin: true, o: 0 }), ramon: { x: 0, y: RAMON_Y - 1, dy: RAMON_DY, lin: true, o: 0 }, 'op-gratis': { x: 0, y: .02, s: 1.02, hl: 1, z: 5 }, 'op-entrada': { x: 0, y: .215, s: .96, o: .8, z: 4 } }
   F.cmpB = { ...ABANICO, 'op-gratis': { x: 0, y: .02, s: .96, o: .8, z: 4 }, 'op-entrada': { x: 0, y: .215, s: 1.02, hl: 1, z: 5 } }
   F.fin = {}
 

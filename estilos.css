@@ -322,7 +322,7 @@ h1 { margin: 10px 0 10px; font-size: 31px; line-height: 1.15; font-weight: 800; 
 
 /* Capturas reales de la mesa. */
 .tel-real {
-  height: calc(var(--vh) * .44); aspect-ratio: 375 / 667; overflow: hidden;
+  height: calc(var(--vh) * .52); aspect-ratio: 375 / 667; overflow: hidden;
   border-radius: 26px; border: 6px solid #0e0f12; background: #000;
   box-shadow: 0 0 0 2px var(--shark-800), 0 30px 60px rgba(0, 0, 0, .5);
 }
@@ -362,3 +362,8 @@ h1 { margin: 10px 0 10px; font-size: 31px; line-height: 1.15; font-weight: 800; 
 /* En el pie el contenido corre por debajo de la cabecera: ahí lleva fondo. */
 #cabecera { transition: background-color .3s; }
 #cabecera.solida { background-color: rgba(27, 29, 34, .98); }
+
+/* Don Ramón, el del tutorial, entre la bajada y las lecciones. */
+.ramon { display: flex; flex-direction: column; align-items: center; translate: -50% 0; } /* anclado por arriba */
+.ramon img { display: block; width: clamp(48px, calc(var(--vh) * .14 - 42px), 96px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--orange-300); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+.ramon span { margin-top: -10px; padding: 3px 10px; border-radius: 99px; background: var(--orange-500); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
