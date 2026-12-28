@@ -367,3 +367,4 @@ h1 { margin: 10px 0 10px; font-size: 31px; line-height: 1.15; font-weight: 800; 
 .ramon { display: flex; flex-direction: column; align-items: center; translate: -50% 0; } /* anclado por arriba */
 .ramon img { display: block; width: clamp(48px, calc(var(--vh) * .14 - 42px), 96px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--orange-300); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
 .ramon span { margin-top: -10px; padding: 3px 10px; border-radius: 99px; background: var(--orange-500); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 10px rgba(0, 0, 0, .3); }
+.precio { white-space: nowrap; }
